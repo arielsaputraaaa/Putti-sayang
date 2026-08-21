@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Putri Isnaini — Puttiku</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Petit+Formal+Script&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* =========================================================
+     TOKENS
+     ========================================================= */
+  :root{
+    --paper:      #f6f1ea;
+    --paper-2:    #efe7dc;
+    --ink:        #241e1b;
+    --ink-soft:   #4a413b;
+    --maroon:     #6e2732;
+    --maroon-dim: #8a4650;
+    --blush:      #e7d2c9;
+    --gold:       #a9825a;
+    --line:       rgba(36,30,27,0.14);
+
+    --f-display: "Playfair Display", serif;
+    --f-script:  "Petit Formal Script", cursive;
+    --f-body:    "Jost", sans-serif;
+
+    --container: 1180px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--f-body);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  /* subtle paper grain, echoes the posters' torn-paper texture */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:2000;
+    opacity:.5;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 0.03 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    mix-blend-mode:multiply;
+  }
+
+  ::selection{ background:var(--blush); color:var(--maroon); }
+
+  img{ max-width:100%; display:block; }
+
+  .wrap{
+    max-width:var(--container);
+    margin:0 auto;
+    padding:0 clamp(24px, 6vw, 64px);
+  }
+
+  .eyebrow{
+    font-family:var(--f-body);
+    font-size:12.5px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--maroon);
+    font-weight:500;
+  }
+
+  a{ color:inherit; }
+
+  /* =========================================================
+     HERO
+     ========================================================= */
+  header.hero{
+    padding: clamp(64px, 10vh, 120px) 0 clamp(48px, 8vh, 96px);
+    position:relative;
+  }
+
+  .hero-grid{
+    display:grid;
+    grid-template-columns: minmax(260px, 420px) 1fr;
+    gap: clamp(40px, 6vw, 88px);
+    align-items:center;
+  }
+
+  /* ---- left: photo, framed like a keepsake ---- */
+  .portrait{
+    position:relative;
+  }
+  .portrait-frame{
+    position:relative;
+    background:var(--paper-2);
+    padding:14px 14px 46px 14px;
+    border:1px solid var(--line);
+    box-shadow: 0 30px 60px -30px rgba(36,30,27,0.35);
+    transform: rotate(-2.2deg);
+  }
+  .portrait-frame img{
+    width:100%;
+    aspect-ratio: 4 / 5;
+    object-fit:cover;
+    object-position: 50% 18%;
+    filter: saturate(0.94) contrast(1.02);
+  }
+  .portrait-caption{
+    position:absolute;
+    left:24px; right:24px; bottom:14px;
+    font-family:var(--f-script);
+    font-size:22px;
+    color:var(--maroon);
+    text-align:center;
+  }
+  .portrait::after{
+    content:"";
+    position:absolute;
+    inset: 18px -18px -18px 18px;
+    border:1px solid var(--gold);
+    opacity:.5;
+    z-index:-1;
+  }
+
+  /* ---- right: description ---- */
+  .intro-lead{
+    font-family:var(--f-script);
+    font-size:clamp(26px, 3vw, 34px);
+    color:var(--maroon-dim);
+    margin:18px 0 2px;
+  }
+  h1.name{
+    font-family:var(--f-display);
+    font-weight:600;
+    font-size:clamp(44px, 6.4vw, 84px);
+    line-height:.98;
+    margin:0 0 18px;
+    letter-spacing:-0.01em;
+  }
+  .subtitle{
+    font-family:var(--f-display);
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(17px, 1.6vw, 21px);
+    color:var(--ink-soft);
+    margin:0 0 26px;
+    max-width:34ch;
+  }
+  .desc{
+    font-size:16.5px;
+    line-height:1.85;
+    color:var(--ink-soft);
+    max-width:52ch;
+    font-weight:300;
+  }
+  .desc + .desc{ margin-top:14px; }
+
+  .divider{
+    width:64px; height:1px;
+    background:var(--maroon);
+    margin:30px 0;
+    opacity:.6;
+  }
+
+  .meta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap: 28px 40px;
+  }
+  .meta-item .meta-label{
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:6px;
+    font-weight:500;
+  }
+  .meta-item .meta-value{
+    font-family:var(--f-display);
+    font-size:16px;
+    color:var(--ink);
+  }
+
+  @media (max-width: 860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .portrait{ max-width:320px; margin:0 auto; }
+  }
+
+  /* =========================================================
+     GALLERY / MARQUEE SECTION
+     ========================================================= */
+  section.gallery{
+    padding: clamp(40px,8vh,96px) 0 clamp(64px,10vh,120px);
+    border-top:1px solid var(--line);
+    margin-top: 20px;
+  }
+  .gallery-head{
+    text-align:center;
+    margin-bottom: 46px;
+  }
+  .gallery-head h2{
+    font-family:var(--f-display);
+    font-weight:500;
+    font-size:clamp(30px, 4vw, 46px);
+    margin: 10px 0 12px;
+  }
+  .gallery-head p{
+    font-size:15px;
+    color:var(--ink-soft);
+    font-weight:300;
+  }
+  .gallery-head .eyebrow{ display:block; margin-bottom:6px;}
+
+  .swipe-hint{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-top:16px;
+  }
+  .swipe-hint svg{ width:22px; height:14px; animation: hintMove 1.8s ease-in-out infinite; }
+  @keyframes hintMove{
+    0%,100%{ transform:translateX(0); opacity:.55;}
+    50%{ transform:translateX(-6px); opacity:1;}
+  }
+
+  /* marquee viewport */
+  .marquee{
+    position:relative;
+    width:100%;
+    overflow:hidden;
+    cursor:grab;
+    -webkit-user-select:none;
+    user-select:none;
+    touch-action: pan-y;
+    padding: 10px 0 26px;
+  }
+  .marquee.dragging{ cursor:grabbing; }
+
+  .marquee::before,
+  .marquee::after{
+    content:"";
+    position:absolute;
+    top:0; bottom:0;
+    width:clamp(24px,8vw,120px);
+    z-index:5;
+    pointer-events:none;
+  }
+  .marquee::before{
+    left:0;
+    background:linear-gradient(90deg, var(--paper) 0%, rgba(246,241,234,0) 100%);
+  }
+  .marquee::after{
+    right:0;
+    background:linear-gradient(270deg, var(--paper) 0%, rgba(246,241,234,0) 100%);
+  }
+
+  .marquee-track{
+    display:flex;
+    gap: clamp(20px, 3vw, 34px);
+    width:max-content;
+    will-change: transform;
+  }
+
+  .poster-card{
+    position:relative;
+    width: clamp(190px, 20vw, 260px);
+    flex:0 0 auto;
+    background:#fff;
+    padding:10px 10px 34px;
+    border:1px solid var(--line);
+    box-shadow: 0 20px 40px -24px rgba(36,30,27,0.4);
+    transition: transform .45s cubic-bezier(.2,.7,.3,1), box-shadow .45s;
+    cursor: zoom-in;
+  }
+  .poster-card:nth-child(odd){ transform: rotate(-1.6deg); }
+  .poster-card:nth-child(even){ transform: rotate(1.4deg); }
+  .poster-card:hover{
+    transform: translateY(-8px) rotate(0deg) scale(1.03);
+    box-shadow: 0 30px 50px -20px rgba(36,30,27,0.45);
+    z-index:10;
+  }
+  .poster-card img{
+    width:100%;
+    aspect-ratio: 3/4;
+    object-fit:cover;
+    pointer-events:none;
+    -webkit-user-drag:none;
+  }
+
+  /* =========================================================
+     FOOTER
+     ========================================================= */
+  footer{
+    padding: 60px 0 80px;
+    text-align:center;
+    border-top:1px solid var(--line);
+  }
+  footer .sign{
+    font-family:var(--f-script);
+    font-size:30px;
+    color:var(--maroon-dim);
+    margin-bottom:8px;
+  }
+  footer .fine{
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    opacity:.7;
+  }
+
+  /* =========================================================
+     MUSIC TOGGLE — tombol kecil melayang, bukan pemutar penuh
+     ========================================================= */
+  .music-toggle{
+    position:fixed;
+    right: clamp(16px, 4vw, 32px);
+    bottom: clamp(16px, 4vw, 32px);
+    z-index:1500;
+    width:52px; height:52px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:var(--paper-2);
+    box-shadow: 0 14px 30px -12px rgba(36,30,27,0.45);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    padding:0;
+  }
+  .music-toggle .disc{
+    width:34px; height:34px;
+    border-radius:50%;
+    background: radial-gradient(circle at center, var(--paper) 0 5px, var(--maroon) 6px 7px, var(--ink) 8px 17px);
+    animation: spin 5s linear infinite;
+    animation-play-state: paused;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .music-toggle.playing .disc{ animation-play-state: running; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .music-toggle .bars{
+    position:absolute;
+    display:flex;
+    align-items:flex-end;
+    gap:2px;
+    height:12px;
+    left:50%; top:50%;
+    transform:translate(-50%,-50%);
+    opacity:0;
+    transition:opacity .2s;
+  }
+  .music-toggle.playing .bars{ opacity:1; }
+  .music-toggle .bars span{
+    width:2.5px;
+    background:var(--paper);
+    border-radius:2px;
+    animation: bar 0.9s ease-in-out infinite;
+  }
+  .music-toggle .bars span:nth-child(1){ animation-delay:0s; }
+  .music-toggle .bars span:nth-child(2){ animation-delay:.2s; }
+  .music-toggle .bars span:nth-child(3){ animation-delay:.4s; }
+  @keyframes bar{
+    0%,100%{ height:4px; }
+    50%{ height:12px; }
+  }
+
+  /* =========================================================
+     LIGHTBOX — tampilan penuh saat poster diklik
+     ========================================================= */
+  .lightbox{
+    position:fixed;
+    inset:0;
+    z-index:3000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 6vh 5vw;
+    background: rgba(36,30,27,0.86);
+    backdrop-filter: blur(3px);
+    opacity:0;
+    visibility:hidden;
+    transition: opacity .35s ease;
+  }
+  .lightbox.open{
+    opacity:1;
+    visibility:visible;
+  }
+  .lightbox-inner{
+    position:relative;
+    max-width:min(760px, 90vw);
+    max-height:88vh;
+    transform: scale(.94);
+    transition: transform .35s ease;
+  }
+  .lightbox.open .lightbox-inner{
+    transform: scale(1);
+  }
+  .lightbox-inner img{
+    max-width:100%;
+    max-height:88vh;
+    width:auto;
+    object-fit:contain;
+    box-shadow: 0 40px 80px -20px rgba(0,0,0,0.6);
+    background:#fff;
+    padding:8px;
+  }
+  .lightbox-close{
+    position:absolute;
+    top:-18px; right:-18px;
+    width:40px; height:40px;
+    border-radius:50%;
+    border:1px solid rgba(246,241,234,0.4);
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--f-body);
+    font-size:18px;
+    line-height:1;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+  }
+  @media (max-width:600px){
+    .lightbox-close{ top:-14px; right:0; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- =========================================================
+       HERO — foto kiri, deskripsi kanan
+       (edit teks & data di sini sesuai kebutuhanmu)
+       ========================================================= -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+
+      <div class="portrait">
+        <div class="portrait-frame">
+          <img src="assets/hero.jpg" alt="Putri Isnaini">
+          <div class="portrait-caption">Putri Isnaini</div>
+        </div>
+      </div>
+
+      <div class="intro">
+        <span class="eyebrow">Putti, Putri atau Antheia</span>
+        <div class="intro-lead">dengan sepenuh hati,</div>
+        <h1 class="name">Putri Isnaini</h1>
+        <p class="subtitle">Cara bicaranya tersusun rapi dan jelas, kehadiran yang begitu hangat. dan seseorang yang berparas cantik itu bernama putti</p>
+
+        <p class="desc">
+          Aku ingat saat di awal kita kenal, kamu bilang kalau kamu butuh seseorang emosi yang stabill. aku benar benar minta maaf,
+          karena yang bisa kita liat selama ini aku banyak tidak stabilnya. aku minta maaf ya sayang. tidak ada kata tidak mau untuk membuatmu
+          nyaman 
+        </p>
+        <p class="desc">
+          banyak yang sudah kita lewatin beb, aku tau banyak air mata yang sudah kita habiskan untuk melewati banyaknya kesalah pahaman kita
+          makasih ya sayang udah bertahan sejauh ini dan sselalu memilihku berulang kali di saat kamu merasa kecewa atas sikapkuu. aku tidak pernah
+          ragu untuk selalu memilihmu dan mencintaimu berulang kali dan membuat hubungan kita lebih serius
+        </p>
+
+        <div class="divider"></div>
+
+        <div class="meta-row">
+          <div class="meta-item">
+            <div class="meta-label">Studi</div>
+            <div class="meta-value">Hubungan Internasional</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Kampus</div>
+            <div class="meta-value">Universitas Gadjah Mada</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Pencapaian</div>
+            <div class="meta-value">Menaklukan hati kecil aku🤭</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =========================================================
+       GALERI POSTER — marquee interaktif, loop pelan, bisa di-swipe
+       Tambahkan / ganti kartu poster di dalam #marqueeTrack.
+       Script di bawah otomatis menduplikasi isinya agar loop mulus.
+       ========================================================= -->
+  <section class="gallery">
+    <div class="wrap gallery-head">
+      <span class="eyebrow">Arsip Kecil</span>
+      <h2>DOKUMENTASI KECIL DARI BANYAKNYA KATA2 YANG TIDAK CUKUP DIJELASKAN DENGAN APAPUN</h2>
+      <p>Memori Kecil .</p>
+      <div class="swipe-hint">
+        <svg viewBox="0 0 22 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 7H1M1 7L7 1M1 7L7 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        geser untuk menjelajah
+      </div>
+    </div>
+
+    <div class="marquee" id="marquee">
+      <div class="marquee-track" id="marqueeTrack">
+        <div class="poster-card"><img src="assets/poster-1.jpg" alt="Poster"></div>
+        <div class="poster-card"><img src="assets/poster-2.jpg" alt="Poster"></div>
+        <div class="poster-card"><img src="assets/poster-3.jpg" alt="Poster"></div>
+        <div class="poster-card"><img src="assets/poster-4.jpg" alt="Poster"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="sign">Tidak ada yang berubah dari rasa ini sayang</div>
+      <div class="fine">dibuat dengan cinta &middot; 2026</div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MUSIK — otomatis diputar saat halaman dibuka.
+       Ganti file di assets/song.mp3 untuk mengganti lagu.
+       Tombol kanan-bawah cuma untuk mute/unmute, bukan wajib diklik.
+       ========================================================= -->
+  <!-- lightbox: dibuka saat sebuah poster diklik -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Tutup">&times;</button>
+      <img id="lightboxImg" src="" alt="Poster">
+    </div>
+  </div>
+
+  <audio id="bgAudio" src="assets/song.mp3" loop preload="auto"></audio>
+  <button class="music-toggle" id="musicToggle" aria-label="Aktifkan atau matikan musik" title="Musik">
+    <span class="disc"></span>
+    <span class="bars"><span></span><span></span><span></span></span>
+  </button>
+
+<script>
+/* =============================================================
+   AUTOPLAY MUSIK
+   Browser modern memblokir autoplay bersuara sebelum ada interaksi
+   dari pengguna. Di sini kita tetap MENCOBA memutar otomatis saat
+   halaman dimuat; kalau diblokir, lagu otomatis diputar begitu
+   pengguna pertama kali menyentuh/klik/scroll halaman — jadi tetap
+   terasa "otomatis" tanpa perlu menekan tombol musik.
+   ============================================================= */
+(function(){
+  const audio  = document.getElementById('bgAudio');
+  const toggle = document.getElementById('musicToggle');
+
+  function setPlayingUI(playing){
+    toggle.classList.toggle('playing', playing);
+  }
+
+  function tryPlay(){
+    const p = audio.play();
+    if (p !== undefined){
+      p.then(() => setPlayingUI(true)).catch(() => {
+        // diblokir browser — akan dicoba lagi saat ada interaksi pertama
+        setPlayingUI(false);
+      });
+    }
+  }
+
+  // percobaan pertama, langsung saat halaman siap
+  tryPlay();
+
+  // fallback: begitu ada interaksi pertama apa pun, langsung putar
+  const resumeEvents = ['pointerdown','touchstart','keydown','scroll','wheel'];
+  function resumeOnce(){
+    if (!audio.paused) return;
+    tryPlay();
+  }
+  resumeEvents.forEach(ev => window.addEventListener(ev, resumeOnce, { once:false, passive:true }));
+
+  // tombol manual: mute/unmute atau play/pause
+  toggle.addEventListener('click', () => {
+    if (audio.paused){
+      tryPlay();
+    } else {
+      audio.pause();
+      setPlayingUI(false);
+    }
+  });
+
+  audio.addEventListener('play',  () => setPlayingUI(true));
+  audio.addEventListener('pause', () => setPlayingUI(false));
+})();
+</script>
+
+<script>
+/* =============================================================
+   MARQUEE — auto-scroll pelan, loop mulus, bisa di-drag / swipe
+   ============================================================= */
+(function(){
+  const viewport = document.getElementById('marquee');
+  const track    = document.getElementById('marqueeTrack');
+
+  // duplikasi isi track sekali agar loop terasa mulus (seamless)
+  track.innerHTML += track.innerHTML;
+
+  let trackWidth = 0;   // lebar SATU set kartu (setengah dari total track setelah duplikasi)
+  function measure(){
+    trackWidth = track.scrollWidth / 2;
+  }
+  measure();
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+
+  const AUTO_SPEED = 0.035; // px / ms — kecepatan loop otomatis (pelan)
+  let posX = 0;             // posisi translateX saat ini (nilai negatif = bergerak ke kiri)
+  let velocity = 0;         // kecepatan sisa hasil swipe, untuk efek momentum
+  let isDragging = false;
+  let dragStartX = 0;
+  let dragStartPos = 0;
+  let lastMoveX = 0;
+  let lastMoveT = 0;
+  let lastFrameT = null;
+
+  function wrap(){
+    if (trackWidth <= 0) return;
+    while (posX <= -trackWidth) posX += trackWidth;
+    while (posX > 0) posX -= trackWidth;
+  }
+
+  function render(){
+    track.style.transform = `translate3d(${posX}px,0,0)`;
+  }
+
+  function frame(t){
+    if (lastFrameT === null) lastFrameT = t;
+    const dt = t - lastFrameT;
+    lastFrameT = t;
+
+    if (isDragging){
+      // posisi mengikuti jari/kursor secara langsung — sudah di-set di pointermove
+    } else if (Math.abs(velocity) > 0.01){
+      // momentum: pelan-pelan meredam kecepatan hasil swipe
+      posX += velocity * dt;
+      velocity *= 0.93;
+    } else {
+      // mode default: loop otomatis ke kiri, pelan
+      posX -= AUTO_SPEED * dt;
+    }
+
+    wrap();
+    render();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  function pointerX(e){
+    return e.touches ? e.touches[0].clientX : e.clientX;
+  }
+
+  // dipakai untuk membedakan "klik poster" vs "menggeser marquee"
+  let downX = 0, downY = 0, totalMove = 0;
+  const CLICK_THRESHOLD = 6; // px — di bawah ini dianggap klik, bukan drag
+
+  function onDown(e){
+    isDragging = true;
+    velocity = 0;
+    totalMove = 0;
+    viewport.classList.add('dragging');
+    const x = pointerX(e);
+    dragStartX = x;
+    dragStartPos = posX;
+    lastMoveX = x;
+    lastMoveT = performance.now();
+    downX = x;
+    downY = e.touches ? e.touches[0].clientY : e.clientY;
+  }
+
+  function onMove(e){
+    if (!isDragging) return;
+    const x = pointerX(e);
+    const now = performance.now();
+    posX = dragStartPos + (x - dragStartX);
+    totalMove = Math.max(totalMove, Math.abs(x - downX));
+
+    const dt = now - lastMoveT;
+    if (dt > 0){
+      velocity = (x - lastMoveX) / dt; // px per ms, dipakai sebagai momentum saat dilepas
+    }
+    lastMoveX = x;
+    lastMoveT = now;
+  }
+
+  function onUp(e){
+    if (!isDragging) return;
+    isDragging = false;
+    viewport.classList.remove('dragging');
+    // velocity sudah tersimpan dari onMove terakhir, dipakai sbg momentum di frame()
+
+    // kalau geraknya nyaris tidak ada, perlakukan sebagai KLIK -> buka lightbox
+    if (totalMove < CLICK_THRESHOLD){
+      const target = e.target.closest ? e.target.closest('.poster-card') : null;
+      if (target){
+        const img = target.querySelector('img');
+        if (img) openLightbox(img.src, img.alt);
+      }
+    }
+  }
+
+  viewport.addEventListener('pointerdown', onDown);
+  window.addEventListener('pointermove', onMove, { passive:true });
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
+
+  // cegah gambar ter-drag native browser saat menggeser
+  track.querySelectorAll('img').forEach(img => img.addEventListener('dragstart', e => e.preventDefault()));
+
+  /* ---- lightbox ---- */
+  const lightbox     = document.getElementById('lightbox');
+  const lightboxImg  = document.getElementById('lightboxImg');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  function openLightbox(src, alt){
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || 'Poster';
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(){
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox(); // klik area luar gambar -> tutup
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+})();
+</script>
+
+</body>
+</html>
